@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalização de Camiseta · Summer Girls Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#F3EADC; --creme2:#EADCC6; --areia:#E5C494; --areia-esc:#B98E5A;
+    --choco:#3E211C; --choco2:#5B2E27; --texto:#2B1713;
+    --ceu:#8DBFE6; --ceu-cl:#B9D8F0; --mar:#2F78B4; --prof:#10304D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Barlow',sans-serif;color:var(--texto);background:var(--creme);
+    min-height:100vh;
+    background-image:repeating-linear-gradient(135deg,rgba(229,196,148,.16) 0 18px,transparent 18px 46px);
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.45;z-index:0;pointer-events:none}
+  .b1{width:320px;height:320px;background:var(--ceu-cl);top:-90px;right:-80px}
+  .b2{width:260px;height:260px;background:var(--ceu);bottom:-80px;left:-90px;opacity:.3}
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:36px 18px 60px}
+
+  header{text-align:center;margin-bottom:26px}
+  .logo{font-family:'Anton',sans-serif;line-height:.9;letter-spacing:1px;font-size:46px;color:var(--choco)}
+  .logo .g{color:var(--ceu)}
+  .logo .crown{display:block;font-size:22px;color:var(--ceu);margin-bottom:2px}
+  .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:3px;
+    text-transform:uppercase;color:var(--mar);font-size:14px;margin-top:18px}
+  h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;
+    color:var(--choco);line-height:1.05;margin-top:6px}
+  .sub{margin-top:10px;font-size:16px;color:var(--choco2)}
+
+  .card{background:#fffaf2;border-radius:22px;padding:24px 20px;
+    box-shadow:0 10px 30px rgba(62,33,28,.08);border:1px solid var(--creme2);margin-bottom:18px}
+  .step{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;font-size:13px;color:var(--areia-esc);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .step b{background:var(--choco);color:var(--creme);border-radius:50%;width:22px;height:22px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
+
+  label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--choco)}
+  .field{margin-bottom:16px}
+  input[type=text],input[type=tel]{
+    width:100%;padding:14px 15px;border-radius:14px;border:1.5px solid var(--creme2);
+    background:var(--creme);font-family:'Barlow',sans-serif;font-size:16px;color:var(--texto);outline:none;transition:.15s}
+  input:focus{border-color:var(--ceu);background:#fff;box-shadow:0 0 0 4px rgba(141,191,230,.25)}
+  input.err{border-color:#c0473a}
+  .hint{font-size:13px;color:var(--areia-esc);margin-top:6px}
+  .msg-err{font-size:13px;color:#c0473a;margin-top:6px;display:none}
+
+  .rule{background:var(--ceu-cl);background:linear-gradient(135deg,#d6e9f8,#e8f2fb);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;color:var(--prof)}
+  .rule strong{font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:14px;display:block;margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;color:var(--mar);cursor:pointer;border:1px solid transparent}
+  .chip:hover{border-color:var(--ceu)}
+
+  .pers{border:1.5px dashed transparent;background:var(--creme);border-radius:18px;padding:16px;margin-bottom:12px;position:relative}
+  .pers-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .pers-top span{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:var(--choco2)}
+  .rm{background:none;border:none;color:var(--areia-esc);font-size:13px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif}
+  .pers input[type=text]{background:#fff}
+
+  .shirt{display:flex;justify-content:center;margin-top:12px}
+  .shirt svg{width:170px;height:auto}
+  .shirt text{font-family:'Anton',sans-serif}
+
+  .add{width:100%;padding:13px;border-radius:14px;border:1.5px dashed var(--ceu);background:transparent;
+    color:var(--mar);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:15px;cursor:pointer}
+  .add:hover{background:rgba(141,191,230,.12)}
+
+  .total{display:flex;justify-content:space-between;align-items:center;background:var(--choco);color:var(--creme);
+    border-radius:18px;padding:16px 18px;margin-bottom:16px}
+  .total small{font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--areia)}
+  .total .val{font-family:'Anton',sans-serif;font-size:32px}
+
+  .pix{background:var(--creme);border-radius:16px;padding:16px;text-align:center}
+  .pix .lbl{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:var(--areia-esc)}
+  .pix .key{font-family:'Anton',sans-serif;font-size:28px;color:var(--choco);margin:4px 0}
+  .pix .who{font-size:14px;color:var(--choco2)}
+  .copy{margin-top:12px;padding:11px 20px;border-radius:999px;border:none;background:var(--ceu);color:var(--prof);
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:14px;cursor:pointer}
+  .copy.ok{background:var(--mar);color:#fff}
+
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;cursor:pointer}
+  .check input{width:20px;height:20px;accent-color:var(--choco);margin-top:1px;flex-shrink:0}
+
+  .send{width:100%;padding:17px;border-radius:16px;border:none;background:var(--mar);color:#fff;
+    font-family:'Anton',sans-serif;font-size:20px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+    box-shadow:0 8px 20px rgba(47,120,180,.3);transition:.15s}
+  .send:hover{background:var(--prof)}
+  .send:disabled{opacity:.6;cursor:wait}
+
+  .done{display:none;text-align:center;padding:40px 22px}
+  .done .star{font-size:44px;color:var(--ceu)}
+  .done h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:32px;color:var(--choco);margin:10px 0}
+  .done p{color:var(--choco2);font-size:16px;margin-bottom:8px}
+  .wa{display:inline-block;margin-top:14px;padding:14px 22px;border-radius:999px;background:var(--choco);color:var(--creme);
+    text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+  footer{text-align:center;font-size:13px;color:var(--areia-esc);margin-top:22px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+
+<header>
+  <div class="logo"><span class="crown">♛</span>SUMMER<br><span class="g">GIRLS</span><br>CUP</div>
+  <div class="kicker">✦ Camiseta oficial ✦</div>
+  <h1>Personalize a sua camiseta</h1>
+  <p class="sub">Coloque o seu nome (ou apelido) nas costas da camiseta do campeonato. <b>R$ 30 por personalização.</b></p>
+</header>
+
+<form id="form" novalidate>
+  <div class="card">
+    <div class="step"><b>1</b> Seus dados</div>
+    <div class="field">
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" placeholder="Ex.: Milena Eduarda Costa" autocomplete="name">
+      <div class="msg-err" id="e-nome">Conta pra gente o seu nome 💛</div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label for="tel">WhatsApp</label>
+      <input type="tel" id="tel" placeholder="(11) 90000-0000" inputmode="numeric" autocomplete="tel">
+      <div class="msg-err" id="e-tel">Confere o número? Precisa ter DDD + 9 dígitos.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>2</b> O que vai na camiseta</div>
+    <div class="rule">
+      <strong>Só nome, tá? ✦</strong>
+      Pode ser um nome, dois nomes, nome e sobrenome ou apelido — no máximo 2 palavras.
+      <div class="chips">
+        <span class="chip">Milena Eduarda</span><span class="chip">Milena Costa</span><span class="chip">Milena</span><span class="chip">Mi</span>
+      </div>
+    </div>
+    <div id="lista"></div>
+    <button type="button" class="add" id="add">+ Adicionar outra personalização</button>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>3</b> Pagamento via Pix</div>
+    <div class="total"><div><small>Total</small><div id="qtd">1 personalização</div></div><div class="val" id="val">R$ 30</div></div>
+    <div class="pix">
+      <div class="lbl">Chave Pix · celular</div>
+      <div class="key">(11) 98678-1050</div>
+      <div class="who">Millena Costa</div>
+      <button type="button" class="copy" id="copy">Copiar chave Pix</button>
+    </div>
+    <label class="check"><input type="checkbox" id="pago"> <span>Já fiz o Pix do valor total</span></label>
+    <div class="msg-err" id="e-pago">Marque aqui depois de fazer o Pix, combinado?</div>
+  </div>
+
+  <button type="submit" class="send" id="send">Enviar personalização</button>
+</form>
+
+<div class="card done" id="done">
+  <div class="star">✦</div>
+  <h2>Recebemos!</h2>
+  <p id="done-txt">Sua personalização está anotada.</p>
+  <p>Agora é só mandar o comprovante do Pix no WhatsApp pra gente confirmar 💙</p>
+  <a class="wa" id="wa" target="_blank" href="#">Enviar comprovante</a>
+</div>
+
+<footer>No Summer, todo mundo tem motivos para brilhar.</footer>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxp7ffvGZR2T3xF_X-vvtdmU2QgSP6mLIVJqF5IzhH726-mst4T-wtPzhLvD1EA_yEkCg/exec';
+const PRECO = 30;
+const PIX = '+5511986781050';
+const WA = '5511986781050';
+let n = 0;
+
+function shirt(id){
+  return `<svg viewBox="0 0 200 190" aria-hidden="true">
+    <path d="M60 10 L25 28 L5 62 L35 78 L45 62 L45 180 L155 180 L155 62 L165 78 L195 62 L175 28 L140 10 Q100 32 60 10Z" fill="#fff" stroke="#E5C494" stroke-width="3" stroke-linejoin="round"/>
+    <text id="t-${id}" x="100" y="78" text-anchor="middle" font-size="22" fill="#3E211C">SEU NOME</text>
+    <text x="100" y="128" text-anchor="middle" font-size="46" fill="#8DBFE6">10</text>
+  </svg>`;
+}
+
+function addPers(){
+  n++; const id = Date.now()+''+n;
+  const div = document.createElement('div');
+  div.className='pers'; div.dataset.id=id;
+  div.innerHTML = `<div class="pers-top"><span>Personalização</span><button type="button" class="rm">remover</button></div>
+    <input type="text" class="pn" maxlength="20" placeholder="Ex.: Milena Costa">
+    <div class="hint">Do jeitinho que você quer que apareça. Até 20 letras.</div>
+    <div class="msg-err">Só nome, no máximo 2 palavras (sem números ou símbolos).</div>
+    <div class="shirt">${shirt(id)}</div>`;
+  document.getElementById('lista').appendChild(div);
+  const inp = div.querySelector('.pn');
+  inp.addEventListener('input',()=>{
+    inp.value = inp.value.replace(/\s{2,}/g,' ');
+    const t = document.getElementById('t-'+id);
+    const v = inp.value.trim().toUpperCase() || 'SEU NOME';
+    t.textContent = v; t.setAttribute('font-size', v.length>14?16:v.length>10?19:22);
+    inp.classList.remove('err'); div.querySelector('.msg-err').style.display='none';
+  });
+  div.querySelector('.rm').onclick=()=>{div.remove();refresh();};
+  refresh();
+  return inp;
+}
+
+function refresh(){
+  const items=[...document.querySelectorAll('.pers')];
+  items.forEach((el,i)=>{
+    el.querySelector('.pers-top span').textContent='Personalização '+(i+1);
+    el.querySelector('.rm').style.display = items.length>1?'inline':'none';
+  });
+  const q=items.length;
+  document.getElementById('qtd').textContent = q+(q>1?' personalizações':' personalização');
+  document.getElementById('val').textContent = 'R$ '+(q*PRECO);
+}
+
+document.getElementById('add').onclick=()=>addPers().focus();
+addPers();
+
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  const empty=[...document.querySelectorAll('.pn')].find(i=>!i.value.trim()) || document.querySelector('.pn');
+  empty.value=c.textContent; empty.dispatchEvent(new Event('input')); empty.focus();
+});
+
+const tel=document.getElementById('tel');
+tel.addEventListener('input',()=>{
+  let d=tel.value.replace(/\D/g,'').slice(0,11);
+  if(d.length>6) tel.value=`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+  else if(d.length>2) tel.value=`(${d.slice(0,2)}) ${d.slice(2)}`;
+  else tel.value=d;
+});
+
+document.getElementById('copy').onclick=async(e)=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(PIX);}catch(_){
+    const ta=document.createElement('textarea');ta.value=PIX;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  b.textContent='Chave copiada ✓';b.classList.add('ok');
+  setTimeout(()=>{b.textContent='Copiar chave Pix';b.classList.remove('ok');},2200);
+};
+
+const NOME_OK=/^[A-Za-zÀ-ÖØ-öø-ÿ'’]+( [A-Za-zÀ-ÖØ-öø-ÿ'’]+)?$/;
+
+function show(id,on){document.getElementById(id).style.display=on?'block':'none';}
+
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  const nome=document.getElementById('nome');
+  const nomeOk=nome.value.trim().length>=2; nome.classList.toggle('err',!nomeOk); show('e-nome',!nomeOk); ok=ok&&nomeOk;
+  const digits=tel.value.replace(/\D/g,'');
+  const telOk=digits.length===11; tel.classList.toggle('err',!telOk); show('e-tel',!telOk); ok=ok&&telOk;
+  const nomes=[];
+  document.querySelectorAll('.pers').forEach(el=>{
+    const i=el.querySelector('.pn'); const v=i.value.trim();
+    const good=NOME_OK.test(v)&&v.length<=20;
+    i.classList.toggle('err',!good); el.querySelector('.msg-err').style.display=good?'none':'block';
+    ok=ok&&good; nomes.push(v);
+  });
+  const pago=document.getElementById('pago').checked; show('e-pago',!pago); ok=ok&&pago;
+  if(!ok){document.querySelector('.err, .msg-err[style*="block"]')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
+
+  const dados={nome:nome.value.trim(),whatsapp:tel.value,personalizacoes:nomes,quantidade:nomes.length,total:nomes.length*PRECO};
+  const btn=document.getElementById('send'); btn.disabled=true; btn.textContent='Enviando...';
+
+  const fim=()=>{
+    document.getElementById('form').style.display='none';
+    document.getElementById('done').style.display='block';
+    document.getElementById('done-txt').innerHTML='Personalização: <b>'+nomes.map(x=>x.toUpperCase()).join(', ')+'</b> · Total R$ '+dados.total;
+    const txt=`Oi! Sou ${dados.nome} e fiz a personalização da camiseta do Summer Girls Cup: ${nomes.join(', ')} (R$ ${dados.total}). Segue o comprovante do Pix 💙`;
+    document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  const erro=()=>{btn.disabled=false;btn.textContent='Enviar personalização';alert('Ops, não conseguimos enviar agora. Tenta de novo em instantes?');};
+
+  fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
+    .then(fim).catch(erro);
+});
+</script>
+</body>
+</html>
